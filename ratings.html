@@ -1,0 +1,72 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MaddenBot - Player Ratings</title>
+<style>
+body {
+  background: #0b1120;
+  color: white;
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+.card {
+  background: #17243a;
+  border: 1px solid #293b56;
+  border-radius: 12px;
+  padding: 18px;
+  max-width: 600px;
+  margin: auto;
+}
+input, button {
+  padding: 12px;
+  border-radius: 7px;
+  border: none;
+}
+input { width: 65%; }
+button {
+  background: #438bfa;
+  color: white;
+  cursor: pointer;
+}
+.rating {
+  display: flex;
+  justify-content: space-between;
+  padding: 10px;
+  border-bottom: 1px solid #293b56;
+}
+h1 { color: #80b6ff; }
+</style>
+</head>
+<body>
+<div class="card">
+<h1>Player Ratings</h1>
+<p>Search a player to view their Madden attributes.</p>
+
+<input id="player" placeholder="Player name">
+<button onclick="searchPlayer()">Search</button>
+
+<div id="results"></div>
+</div>
+
+<script>
+function searchPlayer() {
+  const name = document.getElementById("player").value.trim();
+  const results = document.getElementById("results");
+
+  if (!name) {
+    results.innerHTML = "<p>Enter a player name.</p>";
+    return;
+  }
+
+  results.innerHTML = `
+    <h2>${name.replace(/[&<>"']/g, "")}</h2>
+    <p>Player database connection coming next.</p>
+    <p>Ratings will appear here once connected to real Madden data.</p>
+  `;
+}
+</script>
+</body>
+</html>
